@@ -2,26 +2,21 @@ let handPose;
 let video;
 let hands = [];
 
-// =============================
 // ABECEDARIO
 // =============================
 let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 let currentIndex = 0;
 let currentLetter = alphabet[currentIndex];
 
-// Texto escrito
 let writtenText = "";
 
-// =============================
-// ESTADOS DE LA MANO
-// =============================
+
 let handOpen = false;
 let prevHandOpen = false;
 
 let pinchGesture = false;
 let prevPinchGesture = false;
 
-// Configuración
 const OPEN_THRESHOLD = 4;
 const CLOSED_THRESHOLD = 1;
 
@@ -30,7 +25,7 @@ function preload() {
 }
 
 function setup() {
-  // 🔥 CANVAS MÁS GRANDE
+
   createCanvas(960, 720);
 
   video = createCapture(VIDEO);
@@ -44,30 +39,25 @@ function setup() {
 }
 
 function draw() {
-  // 🔥 VIDEO A PANTALLA COMPLETA
+  
   image(video, 0, 0, width, height);
 
   let fingers = countAllFingers();
 
-  // =============================
-  // DETECTAR MANO ABIERTA
-  // =============================
+  
   if (fingers >= OPEN_THRESHOLD) {
     handOpen = true;
   } else if (fingers <= CLOSED_THRESHOLD) {
     handOpen = false;
   }
 
-  // Cerrar → abrir = avanzar
   if (!prevHandOpen && handOpen) {
     nextLetter();
   }
 
   prevHandOpen = handOpen;
 
-  // =============================
-  // DETECTAR PINZA
-  // =============================
+
   pinchGesture = detectPinch();
 
   if (!prevPinchGesture && pinchGesture) {
@@ -79,9 +69,7 @@ function draw() {
   drawUI();
 }
 
-// =============================
-// DETECTAR PINZA
-// =============================
+
 function detectPinch() {
   if (hands.length === 0) return false;
 
@@ -96,9 +84,7 @@ function detectPinch() {
   return d < 40;
 }
 
-// =============================
-// CONTAR DEDOS
-// =============================
+
 function countAllFingers() {
   let total = 0;
   for (let hand of hands) {
@@ -129,9 +115,7 @@ function countFingersOneHand(hand) {
   return count;
 }
 
-// =============================
-// LETRAS
-// =============================
+
 function nextLetter() {
   currentIndex++;
   if (currentIndex >= alphabet.length) currentIndex = 0;
@@ -144,9 +128,7 @@ function previousLetter() {
   currentLetter = alphabet[currentIndex];
 }
 
-// =============================
-// TECLADO
-// =============================
+
 function keyPressed() {
   if (key === ' ') writtenText += currentLetter;
   if (keyCode === ENTER) writtenText += " ";
@@ -162,26 +144,24 @@ function keyPressed() {
   }
 }
 
-// =============================
-// UI
-// =============================
+
 function drawUI() {
-  // Barra superior
+  
   fill(0, 0, 0, 160);
   rect(0, 0, width, 100);
 
-  // Texto escrito
+ 
   fill(255);
   textSize(24);
   textAlign(LEFT, CENTER);
   text(writtenText, 20, 50);
 
-  // Letra actual
+  
   textAlign(CENTER, CENTER);
   textSize(160);
   text(currentLetter, width / 2, height / 2);
 
-  // Instrucciones
+  
   textSize(16);
   fill(0, 220, 200);
   text(
